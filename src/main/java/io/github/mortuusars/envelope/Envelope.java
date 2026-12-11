@@ -1,6 +1,7 @@
 package io.github.mortuusars.envelope;
 
 import com.mojang.logging.LogUtils;
+import io.github.mortuusars.envelope.event.HandleMailDropOffEvent;
 import io.github.mortuusars.envelope.init.ModArgumentTypes;
 import io.github.mortuusars.envelope.init.ModBlockEntityTypes;
 import io.github.mortuusars.envelope.init.ModBlocks;
@@ -15,6 +16,15 @@ import io.github.mortuusars.envelope.init.ModRecipeSerializers;
 import io.github.mortuusars.envelope.init.ModRecipeTypes;
 import io.github.mortuusars.envelope.init.ModSoundEvents;
 import io.github.mortuusars.envelope.init.ModStats;
+import io.github.mortuusars.envelope.world.entity.PigeonVariant;
+import io.github.mortuusars.envelope.world.item.component.seal.SealMaterial;
+import io.github.mortuusars.envelope.world.item.component.seal.SealSymbol;
+import io.github.mortuusars.envelope.world.mail.MailService;
+import io.github.mortuusars.envelope.world.mail.dropoff.MailDropOffContext;
+import io.github.mortuusars.envelope.world.mail.dropoff.MailDropOffResult;
+import io.github.mortuusars.envelope.world.mail.service.ServiceAddressDefinition;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
@@ -23,7 +33,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DataPackRegistryEvent;
 import org.slf4j.Logger;
 
 public final class Envelope {
@@ -34,6 +46,7 @@ public final class Envelope {
     }
 
     public static void init(IEventBus eventBus) {
+        eventBus.addListener(Registries::register);
         ModBlocks.register(eventBus);
         ModBlockEntityTypes.register(eventBus);
         ModPoiTypes.register(eventBus);
@@ -49,8 +62,9 @@ public final class Envelope {
         ModArgumentTypes.register(eventBus);
         ModLootModifiers.register(eventBus);
 
-        // TODO: uncomment after copying
-        // ServiceDropOffHandlerRegistry.register(ServiceAddress.CLOUD_DEPOSITORY, CloudDepository::handleDropOff);
+        MailService.init();
+
+        // TODO: next layer
         // if (Mods.EVERY_COMPAT.isLoaded()) {
         //     EveryCompatIntegration.init();
         // }
@@ -60,6 +74,12 @@ public final class Envelope {
     @SuppressWarnings("removal")
     public static ResourceLocation resource(String path) {
         return new ResourceLocation(ID, path);
+    }
+
+    public static MailDropOffResult postHandleMailDropOffEvent(MailDropOffContext context) {
+        HandleMailDropOffEvent event = new HandleMailDropOffEvent(context);
+        MinecraftForge.EVENT_BUS.post(event);
+        return event.getDropOffResult();
     }
 
     public static class LootTables {
@@ -202,104 +222,38 @@ public final class Envelope {
                   TagKey.create(net.minecraft.core.registries.Registries.STRUCTURE, resource("on_collapsed_mail_hub_explorer_maps"));
         }
 
-        // TODO: uncomment after copying
-        // public static class SealImpressions {
-        //     public static final TagKey<SealSymbol> SPECIAL =
-        //           TagKey.create(Registries.SEAL_SYMBOL, resource("special"));
-        //     public static final TagKey<SealSymbol> TOOLS =
-        //           TagKey.create(Registries.SEAL_SYMBOL, resource("tools"));
-        // }
+        public static class SealImpressions {
+            public static final TagKey<SealSymbol> SPECIAL = TagKey.create(Registries.SEAL_SYMBOL, resource("special"));
+            public static final TagKey<SealSymbol> TOOLS = TagKey.create(Registries.SEAL_SYMBOL, resource("tools"));
+        }
 
-        // public static class ServiceAddresses {
-        //     public static final TagKey<ServiceAddressDefinition> HIDDEN =
-        //           TagKey.create(Registries.SERVICE_ADDRESS_DEFINITION, resource("hidden"));
-        // }
+        public static class ServiceAddresses {
+            public static final TagKey<ServiceAddressDefinition> HIDDEN =
+                    TagKey.create(Registries.SERVICE_ADDRESS_DEFINITION, resource("hidden"));
+        }
     }
 
-    // TODO: uncomment after copying
-    // public static class DataComponents {
-    //     public static final DataComponentType<Address> ADDRESS_TAG_ADDRESS = REGISTRAR.dataComponentType("address_tag_address",
-    //           b -> b.persistent(Address.CODEC).networkSynchronized(Address.STREAM_CODEC));
+    public static final class Registries {
+        public static final ResourceKey<Registry<PigeonVariant>> PIGEON_VARIANT =
+                ResourceKey.createRegistryKey(resource("pigeon_variant"));
 
+        public static final ResourceKey<Registry<ServiceAddressDefinition>> SERVICE_ADDRESS_DEFINITION =
+                ResourceKey.createRegistryKey(resource("service_address"));
+        public static final ResourceKey<Registry<SealMaterial>> SEAL_MATERIAL =
+                ResourceKey.createRegistryKey(resource("seal_material"));
+        public static final ResourceKey<Registry<SealSymbol>> SEAL_SYMBOL =
+                ResourceKey.createRegistryKey(resource("seal_symbol"));
 
-    //     public static final DataComponentType<Address> MAIL_ADDRESS_TAG = REGISTRAR.dataComponentType("mail_address_tag",
-    //           b -> b.persistent(Address.CODEC).networkSynchronized(Address.STREAM_CODEC));
+        private Registries() {
+        }
 
-    //     public static final DataComponentType<PaybackRequest> MAIL_PAYBACK_TAG = REGISTRAR.dataComponentType("mail_payback_tag",
-    //           b -> b.persistent(PaybackRequest.CODEC).networkSynchronized(PaybackRequest.STREAM_CODEC).cacheEncoding());
-
-    //     public static final DataComponentType<DeliveryInfo> MAIL_DELIVERY_INFO = REGISTRAR.dataComponentType("mail_delivery_info",
-    //           b -> b.persistent(DeliveryInfo.CODEC).networkSynchronized(DeliveryInfo.STREAM_CODEC));
-
-
-    //     public static final DataComponentType<LetterAndQuillContent> LETTER_AND_QUILL_CONTENT =
-    //           REGISTRAR.dataComponentType("letter_and_quill_content",
-    //                 b -> b.persistent(LetterAndQuillContent.CODEC).networkSynchronized(LetterAndQuillContent.STREAM_CODEC));
-    //     public static final DataComponentType<LetterContent> LETTER_CONTENT =
-    //           REGISTRAR.dataComponentType("letter_content",
-    //                 b -> b.persistent(LetterContent.CODEC).networkSynchronized(LetterContent.STREAM_CODEC).cacheEncoding());
-    //     public static final DataComponentType<ServiceLetterMeaning> SERVICE_LETTER_MEANING =
-    //           REGISTRAR.dataComponentType("service_letter_meaning",
-    //                 b -> b.persistent(ServiceLetterMeaning.CODEC).networkSynchronized(ServiceLetterMeaning.STREAM_CODEC));
-
-
-    //     public static final DataComponentType<PackageContents> PACKAGE_CONTENTS = REGISTRAR.dataComponentType("package_contents",
-    //           b -> b.persistent(PackageContents.CODEC).networkSynchronized(PackageContents.STREAM_CODEC));
-    //     public static final DataComponentType<Integer> PACKAGE_EXPERIENCE = REGISTRAR.dataComponentType("package_experience",
-    //           b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.INT));
-
-
-    //     public static final DataComponentType<Seal> SEAL = REGISTRAR.dataComponentType("seal",
-    //           b -> b.persistent(Seal.CODEC).networkSynchronized(Seal.STREAM_CODEC).cacheEncoding());
-    //     public static final DataComponentType<EitherHolder<SealMaterial>> SEAL_STAMP_MATERIAL = REGISTRAR.dataComponentType("seal_stamp_material",
-    //           b -> b.persistent(EitherHolder.codec(Registries.SEAL_MATERIAL, SealMaterial.CODEC)).networkSynchronized(EitherHolder.streamCodec(Registries.SEAL_MATERIAL, SealMaterial.STREAM_CODEC)));
-    //     public static final DataComponentType<EitherHolder<SealSymbol>> SEAL_STAMP_DIE = REGISTRAR.dataComponentType("seal_stamp_die",
-    //           b -> b.persistent(EitherHolder.codec(Registries.SEAL_SYMBOL, SealSymbol.CODEC)).networkSynchronized(EitherHolder.streamCodec(Registries.SEAL_SYMBOL, SealSymbol.STREAM_CODEC)));
-
-
-    //     public static final DataComponentType<PaybackRequest> PAYBACK_TAG_CONTENTS = REGISTRAR.dataComponentType("payback_tag_contents",
-    //           b -> b.persistent(PaybackRequest.CODEC).networkSynchronized(PaybackRequest.STREAM_CODEC).cacheEncoding());
-    //     public static final DataComponentType<PaybackSubject> PAYBACK_SUBJECT = REGISTRAR.dataComponentType("payback_subject",
-    //           b -> b.persistent(PaybackSubject.CODEC).networkSynchronized(PaybackSubject.STREAM_CODEC).cacheEncoding());
-
-
-    //     public static final DataComponentType<Unit> OPEN = REGISTRAR.dataComponentType("open",
-    //           b -> b.networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
-    //     public static final DataComponentType<List<Occupant>> PIGEONS = REGISTRAR.dataComponentType("pigeons",
-    //           b -> b.persistent(Occupant.LIST_CODEC).networkSynchronized(Occupant.STREAM_CODEC.apply(ByteBufCodecs.list())).cacheEncoding());
-    // }
-
-    // TODO: uncomment after copying
-    // public static class CriteriaTriggers {
-    //     public static Supplier<MailDeliveredTrigger> MAIL_DELIVERED = REGISTRAR.criterionTrigger("mail_delivered", MailDeliveredTrigger::new);
-    //     public static Supplier<BreakPaperBoxWhenFallingTrigger> BREAK_PAPER_BOX_WHEN_FALLING_TRIGGER = REGISTRAR.criterionTrigger("break_paper_box_when_falling", BreakPaperBoxWhenFallingTrigger::new);
-    //     public static Supplier<PlayerTrigger> DELIVER_WITH_PIGEON_AND_BAT = REGISTRAR.criterionTrigger("deliver_with_pigeon_and_bat", PlayerTrigger::new);
-    //     public static Supplier<PlayerTrigger> SMOKE_PIGEONHOLE = REGISTRAR.criterionTrigger("smoke_pigeonhole", PlayerTrigger::new);
-    //     public static Supplier<PlayerTrigger> SCOOP_DIAMOND = REGISTRAR.criterionTrigger("scoop_diamond", PlayerTrigger::new);
-    //     public static Supplier<PlayerTrigger> SPAWN_ARCHIMEDES = REGISTRAR.criterionTrigger("spawn_archimedes", PlayerTrigger::new);
-    // }
-
-    // TODO: uncomment after copying
-    // public static class ItemSubPredicates {
-    //     public static Supplier<ItemSubPredicate.Type<ItemPackagePredicate>> PACKAGE_CONTENTS = REGISTRAR.itemSubPredicate("package_contents",
-    //           () -> new ItemSubPredicate.Type<>(ItemPackagePredicate.CODEC));
-    //     public static Supplier<ItemSubPredicate.Type<ItemOccludingBlockPredicate>> OCCLUDING_BLOCK = REGISTRAR.itemSubPredicate("occluding_block",
-    //           () -> new ItemSubPredicate.Type<>(ItemOccludingBlockPredicate.CODEC));
-    // }
-
-    // TODO: uncomment after copying
-    // public static class Registries {
-    //     public static final ResourceKey<Registry<PigeonVariant>> PIGEON_VARIANT =
-    //           ResourceKey.createRegistryKey(resource("pigeon_variant"));
-
-    //     public static final ResourceKey<Registry<ServiceAddressDefinition>> SERVICE_ADDRESS_DEFINITION =
-    //           ResourceKey.createRegistryKey(resource("service_address"));
-
-    //     public static final ResourceKey<Registry<SealMaterial>> SEAL_MATERIAL =
-    //           ResourceKey.createRegistryKey(resource("seal_material"));
-    //     public static final ResourceKey<Registry<SealSymbol>> SEAL_SYMBOL =
-    //           ResourceKey.createRegistryKey(resource("seal_symbol"));
-    // }
+        public static void register(DataPackRegistryEvent.NewRegistry event) {
+            event.dataPackRegistry(PIGEON_VARIANT, PigeonVariant.DIRECT_CODEC, PigeonVariant.DIRECT_CODEC);
+            event.dataPackRegistry(SERVICE_ADDRESS_DEFINITION, ServiceAddressDefinition.DIRECT_CODEC, ServiceAddressDefinition.DIRECT_CODEC);
+            event.dataPackRegistry(SEAL_MATERIAL, SealMaterial.DIRECT_CODEC, SealMaterial.DIRECT_CODEC);
+            event.dataPackRegistry(SEAL_SYMBOL, SealSymbol.DIRECT_CODEC, SealSymbol.DIRECT_CODEC);
+        }
+    }
 
     // TODO: uncomment after copying
     // public static class BuggerData {

@@ -1,0 +1,91 @@
+package io.github.mortuusars.envelope.world.item;
+
+import io.github.mortuusars.envelope.Config;
+import io.github.mortuusars.envelope.Envelope;
+import io.github.mortuusars.envelope.init.ModItems;
+import io.github.mortuusars.envelope.init.ModSoundEvents;
+import io.github.mortuusars.envelope.world.item.component.ItemData;
+import io.github.mortuusars.envelope.world.item.component.seal.Seal;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
+
+public class LetterItem extends BlockItem implements SealableItem {
+    public LetterItem(Block block, Properties properties) {
+        super(block, properties);
+    }
+
+    @Override
+    public @NotNull InteractionResult useOn(UseOnContext context) {
+        if (Config.Server.LETTER_BURNING.get() && context.getPlayer() != null
+              && context.getLevel().getBlockState(context.getClickedPos()).is(Envelope.Tags.Blocks.BURNING)) {
+            context.getPlayer().getItemInHand(context.getHand()).shrink(1);
+            context.getLevel().playSound(context.getPlayer(), context.getClickedPos(),
+                  ModSoundEvents.IGNITE.get(), SoundSource.PLAYERS, 0.5f, 0.9f + context.getLevel().getRandom().nextFloat() * 0.3f);
+            context.getLevel().playSound(context.getPlayer(), context.getClickedPos(),
+                  SoundEvents.FIRE_AMBIENT, SoundSource.PLAYERS, 1f, 1f);
+            Vec3 p = context.getClickLocation();
+
+            if (context.getLevel() instanceof ServerLevel serverLevel) {
+                serverLevel.sendParticles(ParticleTypes.LAVA, p.x, p.y, p.z, 3, 0.1, 0.1, 0.1, 0);
+                serverLevel.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 5, 0.2, 0.2, 0.2, 0.02);
+            }
+
+            return InteractionResult.SUCCESS;
+        }
+
+        if (!context.isSecondaryUseActive()) {
+            return InteractionResult.PASS;
+        }
+
+        return super.useOn(context);
+    }
+
+    @Override
+    public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
+        // TODO: next layer
+        // Set ItemData.OPEN and send ClientboundOpenLetterViewScreenPacket from the server.
+        return InteractionResultHolder.pass(player.getItemInHand(usedHand));
+    }
+
+    @Override
+    public ItemStack seal(Level level, ItemStack stack, Seal seal) {
+        ItemStack sealedLetter = ItemData.copyAs(stack, getSealedItem());
+        ItemData.SEAL.set(sealedLetter, seal);
+        return sealedLetter;
+    }
+
+    public ItemLike getSealedItem() {
+        return ModItems.SEALED_LETTER.get();
+    }
+
+    // --
+
+    public static ItemStack tatterIfApplicable(Level level, ItemStack stack) {
+        if (stack.is(ModItems.TATTERED_LETTER.get()) || stack.is(ModItems.SEALED_TATTERED_LETTER.get())) {
+            return stack;
+        }
+
+        if (stack.is(ModItems.LETTER.get())) {
+            return ItemData.copyAs(stack, ModItems.TATTERED_LETTER.get());
+        }
+        else if (stack.is(ModItems.SEALED_LETTER.get())) {
+            return ItemData.copyAs(stack, ModItems.SEALED_TATTERED_LETTER.get());
+        }
+
+        return stack;
+    }
+}

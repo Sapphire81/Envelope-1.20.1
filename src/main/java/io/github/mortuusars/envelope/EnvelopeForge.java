@@ -1,5 +1,6 @@
 package io.github.mortuusars.envelope;
 
+import io.github.mortuusars.envelope.event.ForgeEvents;
 import io.github.mortuusars.envelope.network.Packets;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -18,6 +19,7 @@ public final class EnvelopeForge {
         context.registerConfig(ModConfig.Type.COMMON, Config.Common.SPEC);
         context.registerConfig(ModConfig.Type.CLIENT, Config.Client.SPEC);
 
+        ForgeEvents.register(eventBus);
         Packets.init();
     }
 }
