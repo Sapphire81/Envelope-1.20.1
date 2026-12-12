@@ -211,4 +211,14 @@ public class PaperBoxBlock extends Block {
 
         return InteractionResult.SUCCESS;
     }
+
+    @Override
+    public int getFlammability(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull Direction direction) {
+        return 50;
+    }
+
+    @Override
+    public int getFireSpreadSpeed(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull Direction direction) {
+        return 15;
+    }
 }

@@ -1,0 +1,10 @@
+{
+  "type": "envelope:add_table",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/ruined_portal"
+    }
+  ],
+  "table": "envelope:chests/ruined_portal_inject"
+}

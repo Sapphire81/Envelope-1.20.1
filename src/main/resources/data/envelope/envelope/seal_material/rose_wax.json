@@ -1,0 +1,10 @@
+{
+  "sprite": "envelope:seal/material/rose_wax",
+  "model_tint_color": "#FFFF5E64",
+  "impression_palette": {
+    "base": "#FFFF5E64",
+    "highlight": "#FFFF8E92",
+    "shadow": "#FF913639",
+    "side": "#FFC2474C"
+  }
+}

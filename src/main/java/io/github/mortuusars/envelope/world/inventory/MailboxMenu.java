@@ -1,5 +1,7 @@
 package io.github.mortuusars.envelope.world.inventory;
 
+import io.github.mortuusars.envelope.network.packet.clientbound.ClientboundMailboxMenuSetMailPacket;
+import io.github.mortuusars.envelope.network.packet.clientbound.ClientboundMailboxMenuMailRemovedPacket;
 import io.github.mortuusars.envelope.init.ModMenuTypes;
 import io.github.mortuusars.envelope.world.block.mailbox.MailboxBlockEntity;
 import io.github.mortuusars.envelope.world.mail.MailService;
@@ -240,9 +242,10 @@ public class MailboxMenu extends AbstractContainerMenu {
 
         if (player.level() instanceof ServerLevel serverLevel) {
             ItemStack taken = extractMail(serverLevel, mailInSlot.slot());
-            if (!taken.isEmpty()) {
-                player.getInventory().add(taken);
+            if (taken.isEmpty()) {
+                return false;
             }
+            player.getInventory().add(taken);
         }
 
         return true;
@@ -269,11 +272,13 @@ public class MailboxMenu extends AbstractContainerMenu {
     }
 
     public void onMailRemoved(int slot) {
+        if (slot < 0 || slot >= mail.size()) {
+            return;
+        }
         mail.remove(slot);
         createMailView();
         if (player instanceof ServerPlayer serverPlayer) {
-            // TODO: next layer
-            // new ClientboundMailboxMenuMailRemovedPacket(slot).sendToClient(serverPlayer);
+            new ClientboundMailboxMenuMailRemovedPacket(slot).sendToClient(serverPlayer);
         }
     }
 
@@ -291,8 +296,7 @@ public class MailboxMenu extends AbstractContainerMenu {
         if (id == REFRESH_MAIL_BUTTON_ID && player instanceof ServerPlayer serverPlayer) {
             List<ItemStack> mail = getBlockEntity().getAllMail();
             setMail(mail);
-            // TODO: next layer
-            // new ClientboundMailboxMenuSetMailPacket(mail).sendToClient(serverPlayer);
+            new ClientboundMailboxMenuSetMailPacket(mail).sendToClient(serverPlayer);
             return true;
         }
 

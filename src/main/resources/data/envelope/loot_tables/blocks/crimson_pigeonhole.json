@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "condition": "minecraft:match_tool",
+                  "predicate": {
+                    "enchantments": [
+                      {
+                        "levels": {
+                          "min": 1
+                        },
+                        "enchantment": "minecraft:silk_touch"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:copy_nbt",
+                  "source": "block_entity",
+                  "ops": [
+                    {
+                      "source": "pigeons",
+                      "target": "BlockEntityTag.pigeons",
+                      "op": "replace"
+                    }
+                  ]
+                },
+                {
+                  "block": "envelope:crimson_pigeonhole",
+                  "function": "minecraft:copy_state",
+                  "properties": [
+                    "waste_level"
+                  ]
+                }
+              ],
+              "name": "envelope:crimson_pigeonhole"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "envelope:crimson_pigeonhole"
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "envelope:blocks/crimson_pigeonhole"
+}

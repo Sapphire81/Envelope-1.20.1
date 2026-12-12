@@ -22,7 +22,7 @@ public final class ModRecipeSerializers {
     public static final RegistryObject<RecipeSerializer<PaybackTagApplicationRecipe>> PAYBACK_TAG_APPLICATION = REGISTER.register(
           "crafting_special_payback_tag_application", () -> new SimpleCraftingRecipeSerializer<>(PaybackTagApplicationRecipe::new));
     public static final RegistryObject<RecipeSerializer<SealStampDyeingRecipe>> SEAL_STAMP_DYEING = REGISTER.register(
-          "crafting_special_seal_stamp_dyeing", () -> new SimpleCraftingRecipeSerializer<>(SealStampDyeingRecipe::new));
+          "crafting_special_seal_stamp_dyeing", () -> new CodecRecipeSerializer<>(SealStampDyeingRecipe.CODEC, SealStampDyeingRecipe::withId));
 
     public static final RegistryObject<RecipeSerializer<ComponentTransferringRecipe>> COMPONENT_TRANSFERRING = REGISTER.register(
                 "component_transferring", () -> new ComponentTransferringRecipeSerializer<>(ComponentTransferringRecipe::new));

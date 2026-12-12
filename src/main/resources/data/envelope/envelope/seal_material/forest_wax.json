@@ -1,0 +1,10 @@
+{
+  "sprite": "envelope:seal/material/forest_wax",
+  "model_tint_color": "#FF32A326",
+  "impression_palette": {
+    "base": "#FF32A326",
+    "highlight": "#FF70BF67",
+    "shadow": "#FF1C5D16",
+    "side": "#FF267C1D"
+  }
+}

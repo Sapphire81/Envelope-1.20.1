@@ -1,0 +1,10 @@
+{
+  "sprite": "envelope:seal/material/amber_wax",
+  "model_tint_color": "#FFD7AF00",
+  "impression_palette": {
+    "base": "#FFD7AF00",
+    "highlight": "#FFE3C74C",
+    "shadow": "#FF7B6400",
+    "side": "#FFA38500"
+  }
+}

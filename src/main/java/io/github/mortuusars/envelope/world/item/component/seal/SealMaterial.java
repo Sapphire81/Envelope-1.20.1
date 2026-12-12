@@ -58,6 +58,10 @@ public final class SealMaterial {
         this.hasGlint = hasGlint;
     }
 
+    public static void registerDyeDepotColor(DyeColor color) {
+        dyedWax(color);
+    }
+
     public static @Nullable ResourceKey<SealMaterial> fromDyeColor(DyeColor color) {
         return WAX_COLORS.get(color);
     }

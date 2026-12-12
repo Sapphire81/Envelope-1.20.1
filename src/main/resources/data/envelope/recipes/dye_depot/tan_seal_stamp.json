@@ -1,0 +1,11 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "dye_depot"
+    }
+  ],
+  "type": "envelope:crafting_special_seal_stamp_dyeing",
+  "category": "misc",
+  "dye": "tan"
+}

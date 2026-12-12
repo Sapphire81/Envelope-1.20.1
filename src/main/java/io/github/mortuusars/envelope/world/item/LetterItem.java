@@ -1,5 +1,8 @@
 package io.github.mortuusars.envelope.world.item;
 
+import io.github.mortuusars.envelope.network.packet.clientbound.ClientboundOpenLetterViewScreenPacket;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Unit;
 import io.github.mortuusars.envelope.Config;
 import io.github.mortuusars.envelope.Envelope;
 import io.github.mortuusars.envelope.init.ModItems;
@@ -56,9 +59,13 @@ public class LetterItem extends BlockItem implements SealableItem {
 
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
-        // TODO: next layer
-        // Set ItemData.OPEN and send ClientboundOpenLetterViewScreenPacket from the server.
-        return InteractionResultHolder.pass(player.getItemInHand(usedHand));
+        ItemStack stack = player.getItemInHand(usedHand);
+        if (player instanceof ServerPlayer serverPlayer) {
+            ItemData.OPEN.set(stack, Unit.INSTANCE);
+            new ClientboundOpenLetterViewScreenPacket(usedHand).sendToClient(serverPlayer);
+        }
+        level.playSound(player, player, ModSoundEvents.PAPER_CRACKLE.get(), SoundSource.PLAYERS, 1, 1);
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
     @Override

@@ -1,0 +1,10 @@
+{
+  "sprite": "envelope:seal/material/ginger_wax",
+  "model_tint_color": "#FFCF6121",
+  "impression_palette": {
+    "base": "#FFCF6121",
+    "highlight": "#FFDD9064",
+    "shadow": "#FF763713",
+    "side": "#FF9D4A19"
+  }
+}

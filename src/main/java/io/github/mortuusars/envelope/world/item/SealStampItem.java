@@ -53,13 +53,8 @@ public class SealStampItem extends Item implements ApplicatorItem {
     }
 
     public boolean canDyeWith(ItemStack stack, DyeColor color) {
-        if (!ItemData.SEAL_STAMP_MATERIAL.has(stack)) {
-            return true;
-        }
-
-        return getMaterial(stack)
-              .map(e -> !e.key().equals(SealMaterial.fromDyeColor(color)))
-              .orElse(false);
+        ResourceKey<SealMaterial> material = SealMaterial.fromDyeColor(color);
+        return material != null && getMaterial(stack).map(existing -> !material.equals(existing.key())).orElse(true);
     }
 
     public boolean canApplyGold(ItemStack stack, Player player) {

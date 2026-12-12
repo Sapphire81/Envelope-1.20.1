@@ -1,0 +1,10 @@
+{
+  "sprite": "envelope:seal/material/olive_wax",
+  "model_tint_color": "#FF8C8F2A",
+  "impression_palette": {
+    "base": "#FF8C8F2A",
+    "highlight": "#FFAEB16A",
+    "shadow": "#FF505218",
+    "side": "#FF6A6D20"
+  }
+}

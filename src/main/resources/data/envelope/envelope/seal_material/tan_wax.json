@@ -1,0 +1,10 @@
+{
+  "sprite": "envelope:seal/material/tan_wax",
+  "model_tint_color": "#FFF49C5D",
+  "impression_palette": {
+    "base": "#FFF49C5D",
+    "highlight": "#FFF7BA8E",
+    "shadow": "#FF8B5935",
+    "side": "#FFB97747"
+  }
+}

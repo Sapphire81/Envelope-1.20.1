@@ -1,5 +1,6 @@
 package io.github.mortuusars.envelope.event;
 
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import io.github.mortuusars.envelope.command.EnvelopeCommand;
 import io.github.mortuusars.envelope.init.ModCriteriaTriggers;
 import io.github.mortuusars.envelope.init.ModEntityTypes;
@@ -57,6 +58,7 @@ public final class ForgeEvents {
         gameBus.addListener(ForgeEvents::livingDeath);
         gameBus.addListener(ForgeEvents::livingConversion);
         gameBus.addListener(ForgeEvents::copyPlayer);
+        gameBus.addListener(ForgeEvents::appendItemTooltip);
     }
 
     private static void setup(FMLCommonSetupEvent event) {
@@ -129,5 +131,11 @@ public final class ForgeEvents {
         if (event.getOriginal() instanceof ServerPlayer oldPlayer && event.getEntity() instanceof ServerPlayer player) {
             ServerEvents.playerCopy(oldPlayer, player, !event.isWasDeath());
         }
+    }
+
+    private static void appendItemTooltip(ItemTooltipEvent event) {
+        var player = event.getEntity();
+        CommonEvents.appendTooltipLines(event.getItemStack(), player == null ? null : player.level(),
+                player, event.getFlags(), event.getToolTip()::add);
     }
 }

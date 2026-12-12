@@ -1,5 +1,6 @@
 package io.github.mortuusars.envelope.world.block.mailbox;
 
+import io.github.mortuusars.envelope.network.packet.clientbound.ClientboundOpenMailboxAddressTagScreenPacket;
 import io.github.mortuusars.envelope.Config;
 import io.github.mortuusars.envelope.Envelope;
 import io.github.mortuusars.envelope.init.ModBlockEntityTypes;
@@ -196,8 +197,7 @@ public class MailboxBlock extends BaseEntityBlock {
         if (stack.getItem() instanceof AddressTagItem) {
             if (player instanceof ServerPlayer serverPlayer && level.getBlockEntity(pos) instanceof MailboxBlockEntity blockEntity) {
                 AllAddresses knownAddresses = MailService.of(serverPlayer.serverLevel()).getKnownAddresses();
-                // TODO: next layer
-                // new ClientboundOpenMailboxAddressTagScreenPacket(hand, knownAddresses, pos, blockEntity.getAddress()).sendToClient(serverPlayer);
+                new ClientboundOpenMailboxAddressTagScreenPacket(hand, knownAddresses, pos, blockEntity.getAddress()).sendToClient(serverPlayer);
             }
             return InteractionResult.SUCCESS;
         }
@@ -401,7 +401,9 @@ public class MailboxBlock extends BaseEntityBlock {
               .test(addressId)
               .ifPresentOrElse(
                     id -> {
-                        blockItem.place(context);
+                        if (!blockItem.place(context).consumesAction()) {
+                            return;
+                        }
 
                         if (!(level.getBlockEntity(pos) instanceof MailboxBlockEntity blockEntity)) {
                             player.playSound(ModSoundEvents.UI_ERROR.get(), 0.75f, 1f);
@@ -409,7 +411,6 @@ public class MailboxBlock extends BaseEntityBlock {
                             return;
                         }
 
-                        blockEntity.getBlockState().getBlock().setPlacedBy(level, pos, blockEntity.getBlockState(), player, stack);
                         applyAddress(player, blockEntity, new BlockAddress(id), stack);
                         player.swing(hand, true);
                     },

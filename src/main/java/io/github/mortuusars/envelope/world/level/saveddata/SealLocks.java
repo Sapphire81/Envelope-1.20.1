@@ -1,5 +1,7 @@
 package io.github.mortuusars.envelope.world.level.saveddata;
 
+import net.minecraft.server.level.ServerPlayer;
+import io.github.mortuusars.envelope.network.packet.clientbound.ClientboundSyncDeathLockDataPacket;
 import com.google.common.base.Preconditions;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -43,7 +45,7 @@ public class SealLocks extends SavedData {
 
     public boolean lock(SealLock lock) {
         if (locks.add(lock)) {
-            setDirty();
+            syncChanges();
             return true;
         }
         return false;
@@ -51,7 +53,7 @@ public class SealLocks extends SavedData {
 
     public boolean unlock(SealLock lock) {
         if (locks.remove(lock)) {
-            setDirty();
+            syncChanges();
             return true;
         }
         return false;
@@ -59,7 +61,7 @@ public class SealLocks extends SavedData {
 
     public boolean unlockAllFrom(String owner) {
         if (locks.removeIf(lock -> lock.owner().equalsIgnoreCase(owner))) {
-            setDirty();
+            syncChanges();
             return true;
         }
         return false;
@@ -67,8 +69,14 @@ public class SealLocks extends SavedData {
 
     // --
 
-    // TODO: next layer
-    // Synchronize lock changes and initial player state with ClientboundSyncDeathLockDataPacket.
+    private void syncChanges() {
+        setDirty();
+        new ClientboundSyncDeathLockDataPacket(List.copyOf(locks)).sendToAllClients();
+    }
+
+    public void syncToClient(ServerPlayer player) {
+        new ClientboundSyncDeathLockDataPacket(List.copyOf(locks)).sendToClient(player);
+    }
 
     public static SealLocks get(Level level) {
         if (level instanceof ServerLevel serverLevel) {

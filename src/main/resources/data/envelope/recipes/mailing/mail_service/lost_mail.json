@@ -1,0 +1,15 @@
+{
+  "type": "envelope:mail_crafting",
+  "address": "envelope:mail_service",
+  "experience": 1.5,
+  "ingredients": [
+    {
+      "item": "minecraft:diamond"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "envelope:package",
+    "nbt": "{container_loot: {loot_table: \"envelope:packages/lost_mail\"}, display: {Name: '{\"translate\":\"item.envelope.lost_mail\",\"italic\":false}'}}"
+  }
+}

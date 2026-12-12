@@ -1,0 +1,10 @@
+{
+  "sprite": "envelope:seal/material/teal_wax",
+  "model_tint_color": "#FF2F7B67",
+  "impression_palette": {
+    "base": "#FF2F7B67",
+    "highlight": "#FF6DA395",
+    "shadow": "#FF1B463B",
+    "side": "#FF245D4E"
+  }
+}

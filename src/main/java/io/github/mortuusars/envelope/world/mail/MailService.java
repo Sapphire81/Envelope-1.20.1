@@ -1,5 +1,6 @@
 package io.github.mortuusars.envelope.world.mail;
 
+import io.github.mortuusars.envelope.world.level.saveddata.SealLocks;
 import com.google.common.base.Preconditions;
 import io.github.mortuusars.envelope.Config;
 import io.github.mortuusars.envelope.init.ModItems;
@@ -80,6 +81,7 @@ public class MailService {
 
     private static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
+            SealLocks.get(player.serverLevel()).syncToClient(player);
             of(player.serverLevel().getServer().overworld()).getKnownPlayers().add(player);
         }
     }

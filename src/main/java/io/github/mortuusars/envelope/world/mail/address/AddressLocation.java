@@ -13,6 +13,7 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
+import java.util.function.Supplier;
 
 public interface AddressLocation {
     Codec<AddressLocation> CODEC = Type.CODEC.dispatch(AddressLocation::getType, type -> type.getCodec().codec());
@@ -131,22 +132,22 @@ public interface AddressLocation {
     // --
 
     enum Type implements StringRepresentable {
-        EXACT("exact", Exact.CODEC),
-        RELATIVE("relative", Relative.CODEC),
-        DEFAULT("default", MapCodec.unit(AddressLocation.DEFAULT));
+        EXACT("exact", () -> Exact.CODEC),
+        RELATIVE("relative", () -> Relative.CODEC),
+        DEFAULT("default", () -> MapCodec.unit(() -> AddressLocation.DEFAULT));
 
         public static final Codec<Type> CODEC = StringRepresentable.fromEnum(Type::values);
 
         private final String name;
-        private final MapCodec<? extends AddressLocation> codec;
+        private final Supplier<MapCodec<? extends AddressLocation>> codec;
 
-        Type(String name, MapCodec<? extends AddressLocation> codec) {
+        Type(String name, Supplier<MapCodec<? extends AddressLocation>> codec) {
             this.name = name;
             this.codec = codec;
         }
 
         public MapCodec<? extends AddressLocation> getCodec() {
-            return codec;
+            return codec.get();
         }
 
         @Override

@@ -1,0 +1,10 @@
+{
+  "sprite": "envelope:seal/material/indigo_wax",
+  "model_tint_color": "#FF331E57",
+  "impression_palette": {
+    "base": "#FF331E57",
+    "highlight": "#FF706289",
+    "shadow": "#FF1D1132",
+    "side": "#FF271742"
+  }
+}

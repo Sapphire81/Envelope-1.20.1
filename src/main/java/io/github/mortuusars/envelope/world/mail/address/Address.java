@@ -10,6 +10,7 @@ import net.minecraft.util.StringRepresentable;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.function.IntFunction;
+import java.util.function.Supplier;
 
 public interface Address {
     Codec<Address> CODEC = Type.CODEC.dispatch(Address::getType, type -> type.getCodec().codec());
@@ -57,19 +58,19 @@ public interface Address {
     // --
 
     enum Type implements StringRepresentable {
-        BLOCK("block", BlockAddress.CODEC),
-        PLAYER("player", PlayerAddress.CODEC),
-        SERVICE("service", ServiceAddress.CODEC),
-        CUSTOM("custom", CustomAddress.CODEC),
-        UNKNOWN("unknown", MapCodec.unit(UnknownAddress.INSTANCE));
+        BLOCK("block", () -> BlockAddress.CODEC),
+        PLAYER("player", () -> PlayerAddress.CODEC),
+        SERVICE("service", () -> ServiceAddress.CODEC),
+        CUSTOM("custom", () -> CustomAddress.CODEC),
+        UNKNOWN("unknown", () -> MapCodec.unit(() -> UnknownAddress.INSTANCE));
 
         public static final Codec<Type> CODEC = StringRepresentable.fromEnum(Type::values);
         public static final IntFunction<Type> BY_ID = ByIdMap.continuous(Type::ordinal, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
 
         private final String name;
-        private final MapCodec<? extends Address> codec;
+        private final Supplier<MapCodec<? extends Address>> codec;
 
-        Type(String name, MapCodec<? extends Address> codec) {
+        Type(String name, Supplier<MapCodec<? extends Address>> codec) {
             this.name = name;
             this.codec = codec;
         }
@@ -80,7 +81,7 @@ public interface Address {
         }
 
         public MapCodec<? extends Address> getCodec() {
-            return codec;
+            return codec.get();
         }
 
         public MutableComponent translate() {

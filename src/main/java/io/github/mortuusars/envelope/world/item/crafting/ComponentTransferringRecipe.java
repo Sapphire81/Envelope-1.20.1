@@ -1,6 +1,8 @@
 package io.github.mortuusars.envelope.world.item.crafting;
 
 import io.github.mortuusars.envelope.init.ModRecipeSerializers;
+import io.github.mortuusars.envelope.world.item.SealStampItem;
+import io.github.mortuusars.envelope.world.item.component.ItemData;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
@@ -95,6 +97,11 @@ public class ComponentTransferringRecipe extends CustomRecipe {
     public @NotNull ItemStack transferComponents(ItemStack transferIngredientStack, ItemStack recipeResultStack) {
         if (transferIngredientStack.hasTag()) {
             recipeResultStack.getOrCreateTag().merge(transferIngredientStack.getTag().copy());
+        }
+        if (transferIngredientStack.getItem() instanceof SealStampItem stamp
+                && recipeResultStack.getItem() instanceof SealStampItem) {
+            stamp.getMaterial(transferIngredientStack)
+                    .ifPresent(material -> ItemData.SEAL_STAMP_MATERIAL.set(recipeResultStack, material));
         }
         return recipeResultStack;
     }

@@ -1,6 +1,7 @@
 package io.github.mortuusars.envelope.init;
 
 import io.github.mortuusars.envelope.Envelope;
+import io.github.mortuusars.envelope.integration.DyeDepot;
 import io.github.mortuusars.envelope.world.block.PigeonholeBlock;
 import io.github.mortuusars.envelope.world.item.*;
 import io.github.mortuusars.envelope.world.item.component.seal.SealMaterial;
@@ -10,6 +11,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -97,7 +99,18 @@ public final class ModItems {
     public static final RegistryObject<SealStampItem> MAGENTA_SEAL_STAMP = dyedStamp(DyeColor.MAGENTA);
     public static final RegistryObject<SealStampItem> PINK_SEAL_STAMP = dyedStamp(DyeColor.PINK);
     public static final RegistryObject<SoulboundSealStampItem> SOULBOUND_SEAL_STAMP = REGISTER.register("soulbound_seal_stamp",
-          () -> new SoulboundSealStampItem(new Item.Properties().durability(8).stacksTo(1)));
+          () -> new SoulboundSealStampItem(new Item.Properties().durability(8)));
+
+    static {
+        if (ModList.get().isLoaded(DyeDepot.ID)) {
+            for (DyeColor color : DyeColor.values()) {
+                if (DyeDepot.isDyeDepotColor(color)) {
+                    SealMaterial.registerDyeDepotColor(color);
+                    dyedStamp(color);
+                }
+            }
+        }
+    }
 
     private static RegistryObject<SealStampItem> dyedStamp(DyeColor color) {
         ResourceKey<SealMaterial> materialKey = SealMaterial.fromDyeColor(color);

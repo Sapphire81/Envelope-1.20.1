@@ -1,5 +1,6 @@
 package io.github.mortuusars.envelope.world.block;
 
+import io.github.mortuusars.envelope.network.packet.clientbound.ClientboundOpenLetterBlockViewScreenPacket;
 import io.github.mortuusars.envelope.init.ModBlockEntityTypes;
 import io.github.mortuusars.envelope.init.ModSoundEvents;
 import io.github.mortuusars.envelope.world.item.component.ItemData;
@@ -137,8 +138,7 @@ public class LetterBlock extends Block implements EntityBlock {
     public @NotNull InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (level.getBlockEntity(pos) instanceof LetterBlockEntity blockEntity
               && player instanceof ServerPlayer serverPlayer) {
-            // TODO: next layer
-            // new ClientboundOpenLetterBlockViewScreenPacket(blockEntity.getLetter(player), pos).sendToClient(serverPlayer);
+            new ClientboundOpenLetterBlockViewScreenPacket(blockEntity.getLetter(player), pos).sendToClient(serverPlayer);
         }
         level.playSound(player, player, ModSoundEvents.PAPER_CRACKLE.get(), SoundSource.PLAYERS, 1, 1);
         return InteractionResult.SUCCESS;
@@ -157,5 +157,21 @@ public class LetterBlock extends Block implements EntityBlock {
             level.removeBlock(pos, false);
             level.playSound(null, pos, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 1, 1);
         }
+    }
+
+    @Override
+    public int getFlammability(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull Direction direction) {
+        return 250;
+    }
+
+    @Override
+    public int getFireSpreadSpeed(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull Direction direction) {
+        return 20;
+    }
+
+    @Override
+    public void onCaughtFire(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos,
+                             @Nullable Direction direction, @Nullable LivingEntity igniter) {
+        ignite(state, level, pos, direction, igniter);
     }
 }

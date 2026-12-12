@@ -329,6 +329,15 @@
     ],
     "subtitle": "subtitles.envelope.item.soulbound_seal_stamp.lock"
   },
+  "item.soulbound_seal_stamp.unlock": {
+    "sounds": [
+      {
+        "name": "minecraft:block.sculk.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.envelope.item.soulbound_seal_stamp.unlock"
+  },
   "item.tag.apply": {
     "sounds": [
       "item/armor/equip_generic1",

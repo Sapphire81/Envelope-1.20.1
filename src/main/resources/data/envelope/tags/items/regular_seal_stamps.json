@@ -1,0 +1,85 @@
+{
+  "values": [
+    "envelope:seal_stamp",
+    "envelope:white_seal_stamp",
+    "envelope:light_gray_seal_stamp",
+    "envelope:gray_seal_stamp",
+    "envelope:black_seal_stamp",
+    "envelope:brown_seal_stamp",
+    "envelope:red_seal_stamp",
+    "envelope:orange_seal_stamp",
+    "envelope:yellow_seal_stamp",
+    "envelope:lime_seal_stamp",
+    "envelope:green_seal_stamp",
+    "envelope:cyan_seal_stamp",
+    "envelope:light_blue_seal_stamp",
+    "envelope:blue_seal_stamp",
+    "envelope:purple_seal_stamp",
+    "envelope:magenta_seal_stamp",
+    "envelope:pink_seal_stamp",
+    {
+      "id": "envelope:maroon_seal_stamp",
+      "required": false
+    },
+    {
+      "id": "envelope:rose_seal_stamp",
+      "required": false
+    },
+    {
+      "id": "envelope:coral_seal_stamp",
+      "required": false
+    },
+    {
+      "id": "envelope:indigo_seal_stamp",
+      "required": false
+    },
+    {
+      "id": "envelope:navy_seal_stamp",
+      "required": false
+    },
+    {
+      "id": "envelope:slate_seal_stamp",
+      "required": false
+    },
+    {
+      "id": "envelope:olive_seal_stamp",
+      "required": false
+    },
+    {
+      "id": "envelope:amber_seal_stamp",
+      "required": false
+    },
+    {
+      "id": "envelope:beige_seal_stamp",
+      "required": false
+    },
+    {
+      "id": "envelope:teal_seal_stamp",
+      "required": false
+    },
+    {
+      "id": "envelope:mint_seal_stamp",
+      "required": false
+    },
+    {
+      "id": "envelope:aqua_seal_stamp",
+      "required": false
+    },
+    {
+      "id": "envelope:verdant_seal_stamp",
+      "required": false
+    },
+    {
+      "id": "envelope:forest_seal_stamp",
+      "required": false
+    },
+    {
+      "id": "envelope:ginger_seal_stamp",
+      "required": false
+    },
+    {
+      "id": "envelope:tan_seal_stamp",
+      "required": false
+    }
+  ]
+}

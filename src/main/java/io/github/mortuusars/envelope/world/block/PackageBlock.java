@@ -109,4 +109,14 @@ public class PackageBlock extends Block implements EntityBlock {
         }
         super.onRemove(state, level, pos, newState, isMoving);
     }
+
+    @Override
+    public int getFlammability(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull Direction direction) {
+        return 50;
+    }
+
+    @Override
+    public int getFireSpreadSpeed(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull Direction direction) {
+        return 15;
+    }
 }

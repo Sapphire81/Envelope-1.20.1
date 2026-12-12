@@ -1,0 +1,10 @@
+{
+  "sprite": "envelope:seal/material/maroon_wax",
+  "model_tint_color": "#FF7B2713",
+  "impression_palette": {
+    "base": "#FF7B2713",
+    "highlight": "#FFA3685A",
+    "shadow": "#FF46160B",
+    "side": "#FF5D1E0E"
+  }
+}

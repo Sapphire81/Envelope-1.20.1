@@ -1,0 +1,10 @@
+{
+  "sprite": "envelope:seal/material/mint_wax",
+  "model_tint_color": "#FF38CE7D",
+  "impression_palette": {
+    "base": "#FF38CE7D",
+    "highlight": "#FF74DDA4",
+    "shadow": "#FF207547",
+    "side": "#FF2B9D5F"
+  }
+}

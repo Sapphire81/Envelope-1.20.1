@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import io.github.mortuusars.envelope.event.HandleMailDropOffEvent;
 import io.github.mortuusars.envelope.init.ModArgumentTypes;
 import io.github.mortuusars.envelope.init.ModBlockEntityTypes;
+import io.github.mortuusars.envelope.init.ModBiomeModifiers;
 import io.github.mortuusars.envelope.init.ModBlocks;
 import io.github.mortuusars.envelope.init.ModCreativeModeTabs;
 import io.github.mortuusars.envelope.init.ModEntityDataSerializers;
@@ -55,6 +56,7 @@ public final class Envelope {
         ModItems.register(eventBus);
         ModCreativeModeTabs.register(eventBus);
         ModMenuTypes.register(eventBus);
+        ModBiomeModifiers.register(eventBus);
         ModRecipeTypes.register(eventBus);
         ModRecipeSerializers.register(eventBus);
         ModSoundEvents.register(eventBus);

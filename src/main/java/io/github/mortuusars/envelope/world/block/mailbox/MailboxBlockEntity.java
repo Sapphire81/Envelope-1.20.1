@@ -1,5 +1,6 @@
 package io.github.mortuusars.envelope.world.block.mailbox;
 
+import io.github.mortuusars.envelope.network.packet.clientbound.ClientboundMailboxHasNewMailPacket;
 import com.google.common.base.Preconditions;
 import com.mojang.logging.LogUtils;
 import io.github.mortuusars.envelope.Config;
@@ -385,11 +386,10 @@ public class MailboxBlockEntity extends BaseContainerBlockEntity implements Inbo
 
     @Override
     public void onMailAdded(ItemStack mail) {
-        // TODO: next layer
-        // if (level instanceof ServerLevel serverLevel) {
-        //     MailboxMenu.playersWithMenu(serverLevel, getAddress())
-        //           .forEach(ClientboundMailboxHasNewMailPacket.INSTANCE::sendToClient);
-        // }
+        if (level instanceof ServerLevel serverLevel) {
+            MailboxMenu.playersWithMenu(serverLevel, getAddress())
+                  .forEach(ClientboundMailboxHasNewMailPacket.INSTANCE::sendToClient);
+        }
 
     }
 

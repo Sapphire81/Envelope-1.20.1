@@ -1,5 +1,6 @@
 package io.github.mortuusars.envelope.world.item;
 
+import io.github.mortuusars.envelope.network.packet.clientbound.ClientboundOpenLetterEditScreenPacket;
 import io.github.mortuusars.envelope.world.item.component.ItemData;
 import io.github.mortuusars.envelope.world.item.component.LetterAndQuillContent;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,8 +20,7 @@ public class LetterAndQuillItem extends Item {
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
         if (player instanceof ServerPlayer serverPlayer) {
-            // TODO: next layer
-            // new ClientboundOpenLetterEditScreenPacket(usedHand).sendToClient(serverPlayer);
+            new ClientboundOpenLetterEditScreenPacket(usedHand).sendToClient(serverPlayer);
         }
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(usedHand), level.isClientSide);
     }

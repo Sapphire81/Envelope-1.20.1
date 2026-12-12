@@ -1,0 +1,10 @@
+{
+  "sprite": "envelope:seal/material/verdant_wax",
+  "model_tint_color": "#FF255714",
+  "impression_palette": {
+    "base": "#FF255714",
+    "highlight": "#FF66895A",
+    "shadow": "#FF15320B",
+    "side": "#FF1C420F"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "sprite": "envelope:seal/material/beige_wax",
+  "model_tint_color": "#FFE1D5A3",
+  "impression_palette": {
+    "base": "#FFE1D5A3",
+    "highlight": "#FFEAE2BF",
+    "shadow": "#FF80795D",
+    "side": "#FFABA27C"
+  }
+}

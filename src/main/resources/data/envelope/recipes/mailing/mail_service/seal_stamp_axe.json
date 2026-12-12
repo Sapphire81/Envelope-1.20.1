@@ -1,0 +1,18 @@
+{
+  "type": "envelope:mail_crafting",
+  "address": "envelope:mail_service",
+  "experience": 1.5,
+  "ingredients": [
+    {
+      "item": "envelope:seal_stamp"
+    },
+    {
+      "tag": "minecraft:axes"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "envelope:seal_stamp",
+    "nbt": "{seal_stamp_die: \"envelope:axe\"}"
+  }
+}

@@ -1,5 +1,7 @@
 package io.github.mortuusars.envelope.world.mail.address;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.mortuusars.envelope.world.mail.address.type.BlockAddress;
 import io.github.mortuusars.envelope.world.mail.address.type.PlayerAddress;
 import io.github.mortuusars.envelope.world.mail.address.type.ServiceAddress;
@@ -8,6 +10,11 @@ import java.util.*;
 import java.util.stream.Stream;
 
 public class AllAddresses {
+    public static final Codec<AllAddresses> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            BlockAddress.CODEC.codec().listOf().xmap(Set::copyOf, List::copyOf).fieldOf("blocks").forGetter(AllAddresses::blocks),
+            PlayerAddress.CODEC.codec().listOf().xmap(Set::copyOf, List::copyOf).fieldOf("players").forGetter(AllAddresses::players),
+            ServiceAddress.DEFINITION_CODEC.listOf().xmap(Set::copyOf, List::copyOf).fieldOf("services").forGetter(AllAddresses::services)
+    ).apply(instance, AllAddresses::new));
 
     public static final AllAddresses EMPTY = new AllAddresses(Collections.emptySet(), Collections.emptySet(), Collections.emptySet());
 

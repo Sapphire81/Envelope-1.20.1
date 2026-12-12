@@ -1,5 +1,6 @@
 package io.github.mortuusars.envelope.world.item;
 
+import io.github.mortuusars.envelope.network.packet.clientbound.ClientboundOpenAddressTagScreenPacket;
 import io.github.mortuusars.envelope.Envelope;
 import io.github.mortuusars.envelope.init.ModItems;
 import io.github.mortuusars.envelope.init.ModSoundEvents;
@@ -144,8 +145,7 @@ public class AddressTagItem extends Item implements ApplicatorItem {
 
         if (player instanceof ServerPlayer serverPlayer) {
             AllAddresses knownAddresses = MailService.of(serverPlayer.serverLevel()).getKnownAddresses();
-            // TODO: next layer
-            // new ClientboundOpenAddressTagScreenPacket(hand, knownAddresses).sendToClient(serverPlayer);
+            new ClientboundOpenAddressTagScreenPacket(hand, knownAddresses).sendToClient(serverPlayer);
             player.getCooldowns().addCooldown(this, 5);
         }
 

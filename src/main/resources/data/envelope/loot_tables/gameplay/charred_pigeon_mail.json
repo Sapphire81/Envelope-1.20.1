@@ -1,0 +1,99 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{mail_address_tag: {type: \"service\", definition: \"envelope:mail_service\"}}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{package_contents: {Items: [{Slot: 0b, id: \"envelope:address_tag\", Count: 3b}, {Slot: 1b, id: \"minecraft:red_dye\", Count: 3b}]}}"
+            }
+          ],
+          "name": "envelope:package"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{mail_address_tag: {type: \"service\", definition: \"envelope:automated_supply_service\"}}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{package_contents: {Items: [{Slot: 0b, id: \"minecraft:andesite\", Count: 4b}, {Slot: 1b, id: \"minecraft:flint\", Count: 4b}, {Slot: 2b, id: \"minecraft:flint\", Count: 4b}, {Slot: 3b, id: \"minecraft:flint\", Count: 4b}, {Slot: 4b, id: \"minecraft:flint\", Count: 4b}, {Slot: 5b, id: \"minecraft:flint\", Count: 4b}]}}"
+            }
+          ],
+          "name": "envelope:package"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{mail_address_tag: {type: \"service\", definition: \"envelope:automated_supply_service\"}}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{package_contents: {Items: [{Slot: 0b, id: \"minecraft:diorite\", Count: 4b}, {Slot: 1b, id: \"minecraft:bone_meal\", Count: 4b}, {Slot: 2b, id: \"minecraft:bone_meal\", Count: 4b}, {Slot: 3b, id: \"minecraft:bone_meal\", Count: 4b}, {Slot: 4b, id: \"minecraft:bone_meal\", Count: 4b}, {Slot: 5b, id: \"minecraft:bone_meal\", Count: 4b}]}}"
+            }
+          ],
+          "name": "envelope:package"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{mail_address_tag: {type: \"service\", definition: \"envelope:automated_supply_service\"}}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{package_contents: {Items: [{Slot: 0b, id: \"minecraft:ink_sac\", Count: 4b}, {Slot: 1b, id: \"minecraft:glowstone_dust\", Count: 4b}, {Slot: 2b, id: \"minecraft:glowstone_dust\", Count: 4b}, {Slot: 3b, id: \"minecraft:glowstone_dust\", Count: 4b}, {Slot: 4b, id: \"minecraft:glowstone_dust\", Count: 4b}, {Slot: 5b, id: \"minecraft:glowstone_dust\", Count: 4b}]}}"
+            }
+          ],
+          "name": "envelope:package"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{mail_address_tag: {type: \"service\", definition: \"envelope:equine_assurance_bureau\"}}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{package_contents: {Items: [{Slot: 0b, id: \"minecraft:gold_block\", Count: 1b}]}}"
+            }
+          ],
+          "name": "envelope:package"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "translate": "item.envelope.lost_mail"
+              },
+              "target": "item_name"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{container_loot: {loot_table: \"envelope:packages/nether_lost_mail\"}}"
+            }
+          ],
+          "name": "envelope:package"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "envelope:gameplay/charred_pigeon_mail"
+}

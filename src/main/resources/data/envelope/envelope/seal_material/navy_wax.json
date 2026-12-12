@@ -1,0 +1,10 @@
+{
+  "sprite": "envelope:seal/material/navy_wax",
+  "model_tint_color": "#FF153D64",
+  "impression_palette": {
+    "base": "#FF153D64",
+    "highlight": "#FF5B7792",
+    "shadow": "#FF0C2339",
+    "side": "#FF102E4C"
+  }
+}

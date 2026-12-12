@@ -1,5 +1,6 @@
 package io.github.mortuusars.envelope.world.block;
 
+import net.minecraft.world.level.BlockGetter;
 import io.github.mortuusars.envelope.Envelope;
 import io.github.mortuusars.envelope.init.ModBlockEntityTypes;
 import io.github.mortuusars.envelope.init.ModCriteriaTriggers;
@@ -256,5 +257,15 @@ public class PigeonholeBlock extends BaseEntityBlock {
         }
 
         return super.use(state, level, pos, player, hand, hitResult);
+    }
+
+    @Override
+    public int getFlammability(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull Direction direction) {
+        return state.is(Envelope.Tags.Blocks.PIGEONHOLES_THAT_BURN) ? 20 : 0;
+    }
+
+    @Override
+    public int getFireSpreadSpeed(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull Direction direction) {
+        return state.is(Envelope.Tags.Blocks.PIGEONHOLES_THAT_BURN) ? 15 : 0;
     }
 }

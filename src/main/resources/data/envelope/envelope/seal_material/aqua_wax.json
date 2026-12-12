@@ -1,0 +1,10 @@
+{
+  "sprite": "envelope:seal/material/aqua_wax",
+  "model_tint_color": "#FF5EF0CC",
+  "impression_palette": {
+    "base": "#FF5EF0CC",
+    "highlight": "#FF8EF4DB",
+    "shadow": "#FF368974",
+    "side": "#FF47B69B"
+  }
+}

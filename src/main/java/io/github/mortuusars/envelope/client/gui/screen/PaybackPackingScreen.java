@@ -1,0 +1,121 @@
+package io.github.mortuusars.envelope.client.gui.screen;
+
+import com.mojang.blaze3d.systems.RenderSystem;
+import io.github.mortuusars.envelope.Envelope;
+import io.github.mortuusars.envelope.client.gui.SpriteButton;
+import io.github.mortuusars.envelope.client.gui.WidgetSprites;
+import io.github.mortuusars.envelope.util.Colors;
+import io.github.mortuusars.envelope.world.inventory.PaybackPackingMenu;
+import io.github.mortuusars.envelope.world.inventory.slot.PreviewSlot;
+import io.github.mortuusars.envelope.world.inventory.slot.RequestedItemSlot;
+import io.github.mortuusars.envelope.world.item.PaybackPackageItem;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class PaybackPackingScreen extends AbstractInHandContainerScreen<PaybackPackingMenu> {
+    public static final ResourceLocation TEXTURE = Envelope.resource("textures/gui/payback_packing.png");
+    public static final WidgetSprites PACK_BUTTON_SPRITES = WidgetSprites.threeStates(Envelope.resource("packing/payback_pack_button"));
+
+    protected SpriteButton packButton;
+
+    public PaybackPackingScreen(PaybackPackingMenu menu, Inventory playerInventory, Component title) {
+        super(menu, playerInventory, title, TEXTURE);
+    }
+
+    @Override
+    protected void init() {
+        imageWidth = 176;
+        imageHeight = 178;
+        super.init();
+
+        packButton = addRenderableWidget(new SpriteButton(leftPos + 126, topPos + 39, 26, 21,
+              PACK_BUTTON_SPRITES,
+              this::pack,
+              Component.translatable("gui.envelope.packing.pack")));
+        packButton.setTooltip(Tooltip.create(Component.translatable("gui.envelope.packing.pack")));
+    }
+
+    protected void pack(Button button) {
+        getMenu().clickMenuButton(getMenu().getPlayer(), PaybackPackingMenu.PACK_BUTTON_ID);
+        Minecraft.getInstance().gameMode.handleInventoryButtonClick(getMenu().containerId, PaybackPackingMenu.PACK_BUTTON_ID);
+        onClose();
+    }
+
+    @Override
+    protected void updateButtons() {
+        packButton.active = !getMenu().isPacked();
+        packButton.visible = getMenu().canPack();
+    }
+
+    @Override
+    public void renderSlotOverlays(GuiGraphics guiGraphics, Slot slot) {
+        if (slot instanceof RequestedItemSlot requestedItemSlot) {
+            if (!slot.hasItem()) {
+                ItemStack preview = requestedItemSlot.getIngredient().getRollingDisplayedStack();
+                guiGraphics.pose().pushPose();
+                guiGraphics.pose().translate(0, 0, -100);
+                guiGraphics.renderItem(preview, slot.x, slot.y);
+                guiGraphics.renderItemDecorations(Minecraft.getInstance().font, preview, slot.x, slot.y);
+                if (requestedItemSlot.getIngredient().items().unwrapKey().isPresent()) {
+                    guiGraphics.pose().translate(0, 0, 200);
+                    guiGraphics.drawString(font, "#", slot.x + 1 + 19 - 2 - font.width("#"), slot.y - 1, Colors.WHITE, true);
+                }
+                guiGraphics.pose().popPose();
+            }
+
+            boolean isFulfilled = requestedItemSlot.getIngredient().test(slot.getItem());
+
+            guiGraphics.pose().pushPose();
+            guiGraphics.pose().translate(0, 0, 150);
+            RenderSystem.enableBlend();
+            guiGraphics.blit(TEXTURE, slot.x - 1, slot.y - 1, 176, isFulfilled ? 18 : 0, 18, 18);
+            RenderSystem.disableBlend();
+            guiGraphics.pose().popPose();
+        }
+
+        super.renderSlotOverlays(guiGraphics, slot);
+    }
+
+    @Override
+    protected void renderTooltip(GuiGraphics guiGraphics, int x, int y) {
+        if (menu.getCarried().isEmpty() && hoveredSlot instanceof RequestedItemSlot requestedItemSlot && !requestedItemSlot.hasItem()) {
+            ItemStack stack = requestedItemSlot.getRequestedItemPreview();
+
+            List<Component> lines = requestedItemSlot.getIngredient().items().unwrapKey()
+                  .map(tag -> {
+                      List<Component> list = new ArrayList<>(getTooltipFromContainerItem(stack));
+                      list.add(Component.translatable("gui.envelope.payback.accepts_tag").withStyle(ChatFormatting.GRAY));
+                      list.add(Component.literal("#" + tag.location()).withStyle(ChatFormatting.GRAY));
+                      return list;
+                  })
+                  .orElseGet(() -> getTooltipFromContainerItem(stack));
+
+            guiGraphics.renderTooltip(this.font, lines, stack.getTooltipImage(), x, y);
+        } else {
+            super.renderTooltip(guiGraphics, x, y);
+        }
+    }
+
+    @Override
+    protected @NotNull List<Component> getTooltipFromContainerItem(ItemStack stack) {
+        List<Component> components = super.getTooltipFromContainerItem(stack);
+
+        if (hoveredSlot instanceof PreviewSlot) {
+            PaybackPackageItem.appendPaybackSubjectHoverText(components, getMenu().getPaybackSubject(), getMenu().getPlayer().level());
+        }
+
+        return components;
+    }
+}

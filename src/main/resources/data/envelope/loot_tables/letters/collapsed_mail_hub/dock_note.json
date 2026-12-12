@@ -1,0 +1,124 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{letter_content: {text: {translate: \"letter.envelope.collapsed_mail_hub.dock_note_1\"}}}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{display: {Name: '{\"translate\":\"letter.envelope.collapsed_mail_hub.dock_note.name.note\",\"italic\":false}'}}"
+            }
+          ],
+          "name": "envelope:letter"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{letter_content: {text: {translate: \"letter.envelope.collapsed_mail_hub.dock_note_2\"}}}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{display: {Name: '{\"translate\":\"letter.envelope.collapsed_mail_hub.dock_note.name.note\",\"italic\":false}'}}"
+            }
+          ],
+          "name": "envelope:letter"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{letter_content: {text: {translate: \"letter.envelope.collapsed_mail_hub.dock_note_3\"}}}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{display: {Name: '{\"translate\":\"letter.envelope.collapsed_mail_hub.dock_note.name.status\",\"italic\":false}'}}"
+            }
+          ],
+          "name": "envelope:letter"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{letter_content: {text: {translate: \"letter.envelope.collapsed_mail_hub.dock_note_4\"}}}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{display: {Name: '{\"translate\":\"letter.envelope.collapsed_mail_hub.dock_note.name.status\",\"italic\":false}'}}"
+            }
+          ],
+          "name": "envelope:letter"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{letter_content: {text: {translate: \"letter.envelope.collapsed_mail_hub.dock_note_5\"}}}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{display: {Name: '{\"translate\":\"letter.envelope.collapsed_mail_hub.dock_note.name.status\",\"italic\":false}'}}"
+            }
+          ],
+          "name": "envelope:letter"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{letter_content: {text: {translate: \"letter.envelope.collapsed_mail_hub.dock_note_6\"}}}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{display: {Name: '{\"translate\":\"letter.envelope.collapsed_mail_hub.dock_note.name.status\",\"italic\":false}'}}"
+            }
+          ],
+          "name": "envelope:letter"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{letter_content: {text: {translate: \"letter.envelope.collapsed_mail_hub.dock_note_7\"}}}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{display: {Name: '{\"translate\":\"letter.envelope.collapsed_mail_hub.dock_note.name.status\",\"italic\":false}'}}"
+            }
+          ],
+          "name": "envelope:letter"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{letter_content: {text: {translate: \"letter.envelope.collapsed_mail_hub.dock_note_8\"}}}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{display: {Name: '{\"translate\":\"letter.envelope.collapsed_mail_hub.dock_note.name.status\",\"italic\":false}'}}"
+            }
+          ],
+          "name": "envelope:letter"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "envelope:letters/collapsed_mail_hub/dock_note"
+}

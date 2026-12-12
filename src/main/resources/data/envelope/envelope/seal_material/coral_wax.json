@@ -1,0 +1,10 @@
+{
+  "sprite": "envelope:seal/material/coral_wax",
+  "model_tint_color": "#FFDF7758",
+  "impression_palette": {
+    "base": "#FFDF7758",
+    "highlight": "#FFE9A08A",
+    "shadow": "#FF7F4432",
+    "side": "#FFA95A43"
+  }
+}

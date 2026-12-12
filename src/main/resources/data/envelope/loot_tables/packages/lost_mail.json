@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "weight": 3,
+          "name": "envelope:packages/lost_mail/junk"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "weight": 2,
+          "name": "envelope:packages/lost_mail/plants"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "weight": 2,
+          "name": "envelope:packages/lost_mail/blocks"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "envelope:packages/lost_mail/metals"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "envelope:packages/lost_mail/tools"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "envelope:packages/lost_mail/weapons"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "envelope:packages/lost_mail/valuables"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "envelope:packages/lost_mail"
+}

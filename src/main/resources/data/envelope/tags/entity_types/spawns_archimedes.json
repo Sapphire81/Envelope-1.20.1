@@ -1,0 +1,12 @@
+{
+  "values": [
+    "minecraft:zombie",
+    "minecraft:husk",
+    "minecraft:zombie_villager",
+    "minecraft:zombified_piglin",
+    "#minecraft:raiders",
+    "minecraft:wandering_trader",
+    "minecraft:piglin",
+    "minecraft:piglin_brute"
+  ]
+}
