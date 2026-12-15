@@ -1,0 +1,10 @@
+version = 1
+name = "Envelope"
+
+[setup]
+script = ""
+
+[[actions]]
+name = "Run Client"
+icon = "run"
+command = '.\gradlew.bat runClient'

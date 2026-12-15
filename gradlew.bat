@@ -43,6 +43,18 @@ set JAVA_EXE=java.exe
 %JAVA_EXE% -version >NUL 2>&1
 if %ERRORLEVEL% equ 0 goto execute
 
+if defined USERPROFILE (
+    for /d %%j in ("%USERPROFILE%\.jdks\*") do (
+        if exist "%%~fj\bin\java.exe" if exist "%%~fj\release" (
+            findstr /b /r /c:"JAVA_VERSION=.17[^0-9]" "%%~fj\release" >NUL 2>&1
+            if not errorlevel 1 (
+                set "JAVA_HOME=%%~fj"
+                goto findJavaFromJavaHome
+            )
+        )
+    )
+)
+
 echo.
 echo ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
 echo.
@@ -68,6 +80,7 @@ goto fail
 :execute
 @rem Setup the command line
 
+if not defined JAVA_TOOL_OPTIONS set "JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE"
 set CLASSPATH=%APP_HOME%\gradle\wrapper\gradle-wrapper.jar
 
 

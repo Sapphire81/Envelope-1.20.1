@@ -123,8 +123,13 @@ public class SealRenderer {
     }
 
     public static void setShaderTintColor(int color) {
-        RenderSystem.setShaderColor(FastColor.ARGB32.red(color) / 255f, FastColor.ARGB32.green(color) / 255f,
-                FastColor.ARGB32.blue(color) / 255f, FastColor.ARGB32.alpha(color) / 255f);
+        RenderSystem.setShaderColor(tintFactor(FastColor.ARGB32.red(color)), tintFactor(FastColor.ARGB32.green(color)),
+                tintFactor(FastColor.ARGB32.blue(color)), tintFactor(FastColor.ARGB32.alpha(color)));
+    }
+
+    private static float tintFactor(int channel) {
+        // Mortaar's TintColor treats 127 as neutral so brighter values can lighten the gray symbol.
+        return (channel - 127) / 127f + 1f;
     }
 
     // Have you seen someone rendering textures this way? Now you have.
