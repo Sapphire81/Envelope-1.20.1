@@ -250,7 +250,7 @@ public final class Envelope {
         }
 
         public static void register(DataPackRegistryEvent.NewRegistry event) {
-            event.dataPackRegistry(PIGEON_VARIANT, PigeonVariant.DIRECT_CODEC, PigeonVariant.DIRECT_CODEC);
+            event.dataPackRegistry(PIGEON_VARIANT, PigeonVariant.DIRECT_CODEC, PigeonVariant.NETWORK_CODEC);
             event.dataPackRegistry(SERVICE_ADDRESS_DEFINITION, ServiceAddressDefinition.DIRECT_CODEC, ServiceAddressDefinition.DIRECT_CODEC);
             event.dataPackRegistry(SEAL_MATERIAL, SealMaterial.DIRECT_CODEC, SealMaterial.DIRECT_CODEC);
             event.dataPackRegistry(SEAL_SYMBOL, SealSymbol.DIRECT_CODEC, SealSymbol.DIRECT_CODEC);

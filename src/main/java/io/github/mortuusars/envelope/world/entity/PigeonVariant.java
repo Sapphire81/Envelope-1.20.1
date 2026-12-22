@@ -47,6 +47,12 @@ public record PigeonVariant(ResourceLocation texture, HolderSet<Biome> biomes, S
           Codec.BOOL.optionalFieldOf("inheritable", true).forGetter(PigeonVariant::inheritable)
     ).apply(i, PigeonVariant::new));
 
+    // Login only has built-in registries available. Clients need the texture, while spawning and breeding run on the server.
+    public static final Codec<PigeonVariant> NETWORK_CODEC = ResourceLocation.CODEC.fieldOf("texture")
+          .xmap(texture -> new PigeonVariant(texture, HolderSet.direct(), SpawningWeights.DEFAULT, true),
+                PigeonVariant::texture)
+          .codec();
+
     public static final Codec<Holder<PigeonVariant>> CODEC =
           RegistryFileCodec.create(Envelope.Registries.PIGEON_VARIANT, DIRECT_CODEC);
 
